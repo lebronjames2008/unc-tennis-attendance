@@ -90,6 +90,8 @@
   .score b { font-family: var(--body); font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px; align-self: flex-start; }
   .score.w b { background: var(--ball); color: var(--navy); }
   .score.l b { background: #EEE; color: #555; }
+  .score.ev { font-size: 22px; text-transform: uppercase; }
+  .score.ev b { background: #DCEBF7; color: var(--navy); text-transform: none; }
   .side { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
   .link { font-size: 13.5px; font-weight: 600; color: var(--court); }
   .more { margin-top: 12px; }
@@ -174,7 +176,7 @@
   </section>
 
   <section class="block" id="results" aria-labelledby="res-h">
-    <div class="head"><div><h2 id="res-h">Results</h2><p>Every completed match, with the official box score.</p></div></div>
+    <div class="head"><div><h2 id="res-h">Results and recaps</h2><p>Every finished match and tournament, with the official box score or recap.</p></div></div>
     <div class="results" id="resList"></div>
     <button class="btn plain more" id="more" hidden>Show all results</button>
   </section>

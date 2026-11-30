@@ -59,7 +59,7 @@ const now = () => new Date();
 const all = () => (state.data.matches || []).filter(m => m.start);
 const filtered = list => list.filter(m => (state.team === "all" || m.team === state.team) && (!state.homeOnly || m.home));
 const upcoming = () => all().filter(m => new Date(m.end || m.start) >= now()).sort((a, b) => new Date(a.start) - new Date(b.start));
-const results = () => all().filter(m => m.result).sort((a, b) => new Date(b.start) - new Date(a.start));
+const results = () => all().filter(m => (m.result || m.event) && new Date(m.end || m.start) < now()).sort((a, b) => new Date(b.start) - new Date(a.start));
 
 function record(team, season) {
   const r = all().filter(m => m.team === team && m.season === season && m.result);
@@ -69,6 +69,12 @@ function record(team, season) {
   return { w, l, home: homeGames.length, homeW };
 }
 const lastSeason = () => { const s = [...new Set(all().filter(m => m.result).map(m => m.season))].sort(); return s[s.length - 1]; };
+const thisSeason = () => { const s = [...new Set(all().map(m => m.season))].sort(); return s[s.length - 1]; };
+function fall(team) {
+  const ev = all().filter(m => m.team === team && m.season === thisSeason() && m.event);
+  return { n: ev.length, home: ev.filter(m => m.home).length };
+}
+const range = m => { const a = new Date(m.start), b = new Date(m.end || m.start); const f = d => d.toLocaleDateString(undefined, { month: "short", day: "numeric" }); return a.toDateString() === b.toDateString() ? f(a) : `${f(a)} to ${f(b)}`; };
 
 // ---------- render ----------
 function teamCard(team) {
@@ -85,9 +91,9 @@ function teamCard(team) {
     el.appendChild(row);
   } else {
     el.insertAdjacentHTML("beforeend", `<p class="team-next"><span>Next match</span>Spring schedule not posted yet</p>
-      <p class="team-meta">${rec ? `Last season: ${rec.w}–${rec.l} overall, ${rec.homeW}–${rec.home - rec.homeW} at home` : "Checking GoHeels every hour"}</p>`);
+      <p class="team-meta">${(() => { const f = fall(team); return f.n ? `This fall: ${f.n} tournaments, ${f.home ? f.home + " at home" : "none at home"}. ` : ""; })()}${rec ? `Last season: ${rec.w}–${rec.l}, ${rec.homeW}–${rec.home - rec.homeW} at home.` : ""}</p>`);
     const row = document.createElement("div"); row.className = "team-actions";
-    row.append(button("See last season's results", "plain", () => { setTeam(team); $("#results").scrollIntoView({ behavior: "smooth" }); }));
+    row.append(button("See results", "plain", () => { setTeam(team); $("#results").scrollIntoView({ behavior: "smooth" }); }));
     el.appendChild(row);
   }
   return el;
@@ -114,6 +120,7 @@ function matchRow(m) {
 }
 
 function resultRow(m) {
+  if (!m.result) return eventRow(m);
   const d = new Date(m.start), r = m.result;
   const label = r.status === "W" ? "Win" : r.status === "L" ? "Loss" : "Tie";
   const el = document.createElement("article"); el.className = "result";
@@ -127,6 +134,18 @@ function resultRow(m) {
   return el;
 }
 
+function eventRow(m) {
+  const el = document.createElement("article"); el.className = "result";
+  el.innerHTML = `
+    <span class="score ev"><b>Tournament</b>${new Date(m.start).toLocaleDateString(undefined, { month: "short" })}</span>
+    <div class="what">
+      <p class="opp">${esc(m.opponent)}</p>
+      <p class="sub">${range(m)}, ${m.home ? "Chewning Tennis Center, Chapel Hill" : esc(where(m))}</p>
+    </div>
+    <div class="side"><span class="tag">${m.team === "mens" ? "Men" : "Women"}</span>${m.home ? '<span class="tag home">Home</span>' : ""}${m.recap ? `<a class="link" href="${esc(m.recap)}" target="_blank" rel="noopener">Recap</a>` : ""}</div>`;
+  return el;
+}
+
 function render() {
   const teams = $("#teams"); teams.innerHTML = ""; teams.append(teamCard("womens"), teamCard("mens"));
 
@@ -137,7 +156,7 @@ function render() {
     const season = lastSeason(), rw = season ? record("womens", season) : null, rm = season ? record("mens", season) : null;
     list.innerHTML = `<div class="empty">
       <h3>No upcoming matches posted yet</h3>
-      <p>UNC hasn't released the spring dual-match schedule on GoHeels. Courtside checks every hour, and new matches will show up here with an Add to calendar button the moment they're posted.</p>
+      <p>The fall season is over. In the fall, UNC players compete in individual tournaments, and the team season with home matches against other schools runs in the spring. That schedule isn't on GoHeels yet. Courtside checks every hour, and spring matches will show up here with an Add to calendar button the moment they're posted.</p>
       ${rw && rm ? `<p class="hint">Last season UNC played ${rw.home + rm.home} home matches at Chewning Tennis Center.</p>` : ""}
     </div>`;
   }
@@ -147,7 +166,7 @@ function render() {
   if (!res.length) rl.innerHTML = `<div class="empty"><p>No results for this filter.</p></div>`;
   let season = "";
   res.slice(0, state.showAll ? res.length : 12).forEach(m => {
-    if (m.season !== season) { season = m.season; rl.insertAdjacentHTML("beforeend", `<p class="season">${season} season</p>`); }
+    if (m.season !== season) { season = m.season; rl.insertAdjacentHTML("beforeend", `<p class="season">${season} season${season === thisSeason() ? ": fall tournaments" : ""}</p>`); }
     rl.appendChild(resultRow(m));
   });
   $("#more").hidden = state.showAll || res.length <= 12;
