@@ -11,7 +11,7 @@ An independent student project by **Sibi Santharaam** (UNC '30). Not affiliated 
 
 ## The question
 
-I played varsity tennis in high school and noticed something at UNC: almost nobody I knew had been to a tennis match. I wanted to find out why, and what would actually change it.
+I played varsity tennis in high school and noticed something at UNC: almost nobody I knew had been to a tennis match, even though the women's team went 18–0 at home last season. I wanted to find out why, and what would actually change it.
 
 ## What I did
 
@@ -53,6 +53,10 @@ Half of students (16 of 32) hear about UNC sports through Instagram or social me
 ![Likelihood to go this spring](charts/04_likelihood.png)
 
 Only 4 of 32 rated themselves a 4 or 5 out of 5 for going this spring. The average was 2.3. There's a lot of room to grow.
+
+### 5. The spring is the window
+
+The official schedule shows why timing matters. This fall, UNC tennis had **14 events and only 1 at home** (the women's Kitty Harrison Invitational in September), because fall tennis is mostly individual tournaments on the road. Last spring, the teams played **31 home matches** at Chewning Tennis Center. Any plan to grow attendance has to be ready before the spring schedule is posted.
 
 ### Interview themes (16 interviews)
 
