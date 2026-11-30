@@ -106,6 +106,7 @@ def to_match(g, team, season, url):
     time_text = (g.get("time") or "").strip()
     facility = (fac.get("title") or "").strip()
     status = res.get("status") if res.get("status") in ("W", "L", "T") else None
+    recap = (res.get("recap") or {}).get("url") if isinstance(res.get("recap"), dict) else None
     return {
         "id": f"{team}-{g.get('id')}",
         "team": team,
@@ -122,6 +123,8 @@ def to_match(g, team, season, url):
         "note": note.strip() if isinstance(note, str) and note.strip() else None,
         "result": {"status": status, "us": res.get("team_score") or "", "them": res.get("opponent_score") or ""} if status else None,
         "stats": stats if isinstance(stats, str) and stats.startswith("http") else None,
+        "recap": ("https://goheels.com" + recap if isinstance(recap, str) and recap.startswith("/") else recap) or None,
+        "event": status is None and bool(g.get("enddate")) and (g.get("enddate") or "")[:10] != (g.get("date") or "")[:10],
         "url": url,
     }
 
