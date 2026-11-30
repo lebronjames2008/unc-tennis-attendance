@@ -161,15 +161,37 @@ function render() {
     </div>`;
   }
 
-  const res = filtered(results());
+  const all_res = filtered(results());
+  const seasons = [...new Set(results().map(m => m.season))].sort().reverse();
+  if (!seasons.includes(state.season)) state.season = seasons[0];
+  const pick = $("#seasonPick"); pick.innerHTML = "";
+  seasons.forEach(se => {
+    const b = document.createElement("button");
+    b.textContent = se.replace("-", "–") + (se === thisSeason() && !all().some(m => m.season === se && m.result) ? " (fall)" : "");
+    b.setAttribute("aria-pressed", se === state.season);
+    b.addEventListener("click", () => { state.season = se; render(); });
+    pick.appendChild(b);
+  });
+  pick.parentElement.hidden = seasons.length < 2;
+  const res = all_res.filter(m => m.season === state.season);
+  const teamsShown = state.team === "all" ? ["womens", "mens"] : [state.team];
+  const label = t => t === "womens" ? "Women" : "Men";
+  const sums = teamsShown.map(t => {
+    const r = record(t, state.season), ev = all().filter(m => m.team === t && m.season === state.season && m.event && !m.result);
+    const parts = [];
+    if (r && r.w + r.l) parts.push(`${r.w}–${r.l}, ${r.homeW}–${r.home - r.homeW} at home`);
+    if (ev.length) parts.push(`${ev.length} fall tournament${ev.length > 1 ? "s" : ""}, ${ev.filter(m => m.home).length || "none"} at home`);
+    return parts.length ? `${label(t)}: ${parts.join("; ")}` : "";
+  }).filter(Boolean);
+  $("#seasonSum").innerHTML = sums.map(x => `<span>${esc(x)}</span>`).join("");
   const rl = $("#resList"); rl.innerHTML = "";
   if (!res.length) rl.innerHTML = `<div class="empty"><p>No results for this filter.</p></div>`;
-  let season = "";
-  res.slice(0, state.showAll ? res.length : 12).forEach(m => {
-    if (m.season !== season) { season = m.season; rl.insertAdjacentHTML("beforeend", `<p class="season">${season} season${season === thisSeason() ? ": fall tournaments" : ""}</p>`); }
+  let month = "";
+  res.forEach(m => {
+    const mo = new Date(m.start).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    if (mo !== month) { month = mo; rl.insertAdjacentHTML("beforeend", `<p class="season">${mo}</p>`); }
     rl.appendChild(resultRow(m));
   });
-  $("#more").hidden = state.showAll || res.length <= 12;
 }
 
 function setTeam(t) {
@@ -181,7 +203,6 @@ function setTeam(t) {
 document.querySelectorAll("[data-team]").forEach(b => b.addEventListener("click", () => setTeam(b.dataset.team)));
 $("#homeOnly").addEventListener("change", e => { state.homeOnly = e.target.checked; render(); });
 $("#dorm").addEventListener("change", render);
-$("#more").addEventListener("click", () => { state.showAll = true; render(); });
 
 fetch("data/matches.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({ matches: [] })).then(d => {
   state.data = d;
