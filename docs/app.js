@@ -1,6 +1,6 @@
 const VENUE = "Chewning Tennis Center, 211 Friday Center Dr, Chapel Hill, NC";
 const $ = s => document.querySelector(s);
-const going = JSON.parse(localStorage.getItem("courtside-going") || "{}");
+const going = JSON.parse(localStorage.getItem("courtlight-going") || "{}");
 const state = { team: "all", homeOnly: false, data: { matches: [] } };
 
 const TEAM = { mens: "Men's tennis", womens: "Women's tennis" };
@@ -20,7 +20,7 @@ function addToCalendar(m) {
   const day = d => d.toLocaleDateString("en-CA", { timeZone: "America/New_York" }).replace(/-/g, "");
   const allDay = !m.timeText;
   const when = allDay ? [`DTSTART;VALUE=DATE:${day(s)}`, `DTEND;VALUE=DATE:${day(new Date(e.getTime() + 864e5))}`] : [`DTSTART:${z(s)}`, `DTEND:${z(e)}`];
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Courtside//EN", "BEGIN:VEVENT", `UID:${m.id}@courtside`, `DTSTAMP:${z(new Date())}`, ...when,
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Courtlight//EN", "BEGIN:VEVENT", `UID:${m.id}@courtlight`, `DTSTAMP:${z(new Date())}`, ...when,
     `SUMMARY:UNC ${TEAM[m.team]} ${vs(m)} ${clean(m.opponent)}`, `LOCATION:${m.home ? VENUE : where(m)}`,
     `DESCRIPTION:Official schedule: ${m.url}`,
     "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:UNC tennis match in 2 hours", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
@@ -37,7 +37,7 @@ async function invite(m) {
 }
 
 function setGoing(m) {
-  going[m.id] = !going[m.id]; localStorage.setItem("courtside-going", JSON.stringify(going));
+  going[m.id] = !going[m.id]; localStorage.setItem("courtlight-going", JSON.stringify(going));
   document.querySelectorAll(`[data-going="${m.id}"]`).forEach(b => { b.classList.toggle("on", !!going[m.id]); b.textContent = going[m.id] ? "✓ You're going" : "I'm going"; });
   if (going[m.id]) toast("Saved. Invite someone so you're not going alone.");
 }
@@ -156,7 +156,7 @@ function render() {
     const season = lastSeason(), rw = season ? record("womens", season) : null, rm = season ? record("mens", season) : null;
     list.innerHTML = `<div class="empty">
       <h3>No upcoming matches posted yet</h3>
-      <p>The fall season is over. In the fall, UNC players compete in individual tournaments, and the team season with home matches against other schools runs in the spring. That schedule isn't on GoHeels yet. Courtside checks every hour, and spring matches will show up here with an Add to calendar button the moment they're posted.</p>
+      <p>The fall season is over. In the fall, UNC players compete in individual tournaments, and the team season with home matches against other schools runs in the spring. That schedule isn't on GoHeels yet. Courtlight checks every hour, and spring matches will show up here with an Add to calendar button the moment they're posted.</p>
       ${rw && rm ? `<p class="hint">Last season UNC played ${rw.home + rm.home} home matches at Chewning Tennis Center.</p>` : ""}
     </div>`;
   }

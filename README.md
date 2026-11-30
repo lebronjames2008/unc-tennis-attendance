@@ -67,7 +67,7 @@ Themes were coded by me from the interview transcripts. One interview can mentio
 
 ## The solution
 
-### Prototype: Courtside
+### Prototype: Courtlight
 
 A mobile-friendly page that makes UNC tennis easy to find, plan and bring friends to.
 
@@ -78,22 +78,22 @@ A mobile-friendly page that makes UNC tennis easy to find, plan and bring friend
 - **Walking directions** from your dorm to the Chewning Tennis Center, UNC's home courts.
 - **Other sports coming soon.**
 
-The 2027 spring schedule isn't posted on GoHeels yet. Until it is, Courtside shows every real result from last season, including both teams' records, and it will list the spring matches as soon as they appear.
+The 2027 spring schedule isn't posted on GoHeels yet. Until it is, Courtlight shows every real result from last season, including both teams' records, and it will list the spring matches as soon as they appear.
 
 ### The plan around it
 
 | Finding | Recommendation |
 |---|---|
-| 63% didn't know when matches were | Courtside schedule and calendar reminders, plus QR posters in dorms that sign students up for reminders |
+| 63% didn't know when matches were | Courtlight schedule and calendar reminders, plus QR posters in dorms that sign students up for reminders |
 | 88% would go with friends | Bonus rewards points for groups of 3 or more who check in together |
-| 69% want free food or giveaways | Giveaways for the first 100 students at selected home matches, shown on Courtside |
+| 69% want free food or giveaways | Giveaways for the first 100 students at selected home matches, shown on Courtlight |
 | 50% hear about sports on Instagram | A weekly "match of the week" post and story countdown |
 | 34% said the courts are hard to get to | Directions from each dorm, and a group walk from Hinton James before big matches |
 
 ### How to measure success
 
 - Student attendance at home matches compared with last season
-- Calendar adds and invites sent from Courtside
+- Calendar adds and invites sent from Courtlight
 - Students checking in as groups of 3 or more
 
 ## Limitations
@@ -107,7 +107,7 @@ The 2027 spring schedule isn't posted on GoHeels yet. Until it is, Courtside sho
 | Folder | What it is |
 |---|---|
 | `charts/` | Survey charts |
-| `docs/` | The Courtside prototype (hosted with GitHub Pages) |
+| `docs/` | The Courtlight prototype (hosted with GitHub Pages) |
 | `scripts/update_schedule.py` | Reads the official GoHeels schedule and results every hour |
 | `.github/workflows/` | The hourly schedule update |
 

@@ -1,5 +1,5 @@
 """Pull UNC men's and women's tennis schedules from the official GoHeels pages
-and write docs/data/matches.json for the Courtside app.
+and write docs/data/matches.json for the Courtlight app.
 
 GoHeels pages embed their schedule as structured data (a Nuxt payload). This
 script reads that payload, so it gets exact dates, home/away, venue, and any
