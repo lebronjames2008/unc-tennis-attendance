@@ -4,8 +4,9 @@ An independent student project by **Sibi Santharaam** (UNC '30). Not affiliated 
 
 ![28 of 32 students surveyed had never been to a UNC tennis match](charts/00_headline.png)
 
-**Watch the interviews (2.5 min):** https://youtube.com/shorts/GFbTPMHERys
-**Try the prototype:** https://lebronjames2008.github.io/unc-tennis-attendance/
+**Watch the interviews (2.5 min):** https://youtube.com/shorts/GFbTPMHERys  
+**Try Courtlight (live):** https://lebronjames2008.github.io/unc-tennis-attendance/  
+**Slides (11 pages):** [slides/Courtlight_CSCG_deck.pdf](slides/Courtlight_CSCG_deck.pdf)
 
 ---
 
@@ -111,7 +112,8 @@ The 2027 spring schedule isn't posted on GoHeels yet. Until it is, Courtlight sh
 | Folder | What it is |
 |---|---|
 | `charts/` | Survey charts |
-| `docs/` | The Courtlight prototype (hosted with GitHub Pages) |
+| `slides/` | The presentation as a PDF |
+| `docs/` | The Courtlight app (hosted with GitHub Pages) |
 | `scripts/update_schedule.py` | Reads the official GoHeels schedule and results every hour |
 | `.github/workflows/` | The hourly schedule update |
 
