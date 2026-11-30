@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T06:01:26+00:00",
+  "updated": "2026-11-30T06:12:28+00:00",
   "source": {
     "mens 2026-27": "https://goheels.com/sports/mens-tennis/schedule/2026-27",
     "mens 2025-26": "https://goheels.com/sports/mens-tennis/schedule/2025-26",
@@ -23,6 +23,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2026/9/22/mens-tennis-ratiu-xu-fall-in-ita-all-american-championship",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2026-27"
     },
     {
@@ -41,6 +43,8 @@
       "note": null,
       "result": null,
       "stats": "https://ita.matchtennisapp.com/baseapp/ls/?v=tournament&id=2649761",
+      "recap": "https://goheels.com/news/2026/10/12/mens-tennis-mayew-xu-fall-in-ita-regional-semis",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2026-27"
     },
     {
@@ -59,6 +63,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2026/10/25/mens-tennis-gaskell-wins-flight-2-of-wake-forest-invitational",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2026-27"
     },
     {
@@ -77,6 +83,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2026/11/7/mens-tennis-ratiu-xu-earn-second-consecutive-ncaa-doubles-berth",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2026-27"
     },
     {
@@ -95,6 +103,8 @@
       "note": null,
       "result": null,
       "stats": "https://ita.matchtennisapp.com/baseapp/ls/?v=tournament&id=5168941",
+      "recap": "https://goheels.com/news/2026/11/19/mens-tennis-mten-recap-ncaa-doubles-day-2",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2026-27"
     },
     {
@@ -113,6 +123,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/9/21/mens-tennis-recap-9-21",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -131,6 +143,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/9/21/mens-tennis-recap-9-21",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -149,6 +163,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/9/24/mens-tennis-jones-drops-first-round-match-in-main-draw-at-mens-itas",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -167,6 +183,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/10/20/mens-tennis-mens-ita-regional-recap-day-4",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -185,6 +203,8 @@
       "note": null,
       "result": null,
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2025/11/8/mens-tennis-mens-ita-sectional-recap-day-3",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -203,6 +223,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/11/20/mens-tennis-mayew-schinnerer-fall-in-ncaa-doubles-round-of-16",
+      "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -225,6 +247,8 @@
         "them": "0"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/1/20/mens-tennis-opens-season-with-win-over-queens",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -247,6 +271,8 @@
         "them": "4"
       },
       "stats": "https://sidearmstats.com/wakeforest/mten/",
+      "recap": "https://goheels.com/news/2026/1/23/mens-tennis-mten-recap-vs-vanderbilt",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -269,6 +295,8 @@
         "them": "0"
       },
       "stats": "https://sidearmstats.com/wakeforest/mten/",
+      "recap": "https://goheels.com/news/2026/1/24/mens-tennis-blanks-hokies-4-0-to-conclude-ita-kickoff",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -287,6 +315,8 @@
       "note": null,
       "result": null,
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": null,
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -309,6 +339,8 @@
         "them": "0"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/2/5/mens-tennis-mten-recap-vs-furman",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -331,6 +363,8 @@
         "them": "5"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/2/8/mens-tennis-mten-recap-vs-princeton",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -353,6 +387,8 @@
         "them": "0"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/2/10/mens-tennis-mten-recaps",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -375,6 +411,8 @@
         "them": "0"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/2/10/mens-tennis-mten-recaps",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -397,6 +435,8 @@
         "them": "0"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/2/15/mens-tennis-mten-recap-feb-15",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -419,6 +459,8 @@
         "them": "0"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/2/15/mens-tennis-mten-recap-feb-15",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -441,6 +483,8 @@
         "them": "4"
       },
       "stats": "https://sidearmstats.com/illinois/mten/",
+      "recap": "https://goheels.com/news/2026/2/22/mens-tennis-mten-recap-at-illinois",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -463,6 +507,8 @@
         "them": "2"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/2/27/mens-tennis-mten-recap-vs-stanford",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -485,6 +531,8 @@
         "them": "4"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/3/1/mens-tennis-mten-recap-vs-cal",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -507,6 +555,8 @@
         "them": "0"
       },
       "stats": "https://ioncourt.com/home",
+      "recap": "https://goheels.com/news/2026/3/5/mens-tennis-mten-recap-vs-boston-college",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -529,6 +579,8 @@
         "them": "4"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=625612",
+      "recap": "https://goheels.com/news/2026/3/8/mens-tennis-recap-at-smu",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -551,6 +603,8 @@
         "them": "4"
       },
       "stats": "https://stats.hokiesports.com/mtennis/live/",
+      "recap": "https://goheels.com/news/2026/3/13/mens-tennis-tar-heel-men-fall-at-virginia-tech-4-2",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -573,6 +627,8 @@
         "them": "4"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=628214",
+      "recap": "https://goheels.com/news/2026/3/15/mens-tennis-no-2-virginia-comes-from-behind-to-top-mten-4-2",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -595,6 +651,8 @@
         "them": "1"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/3/20/mens-tennis-mten-recap-vs-clemson",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -617,6 +675,8 @@
         "them": "2"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/3/22/mens-tennis-mten-recap-vs-georgia-tech",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -639,6 +699,8 @@
         "them": "4"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/3/27/mens-tennis-mten-recap-vs-wake-forest",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -661,6 +723,8 @@
         "them": "4"
       },
       "stats": "https://www.statbroadcast.com/events/statmonitr.php?gid=unc",
+      "recap": "https://goheels.com/news/2026/3/29/mens-tennis-mten-recap-vs-nc-state",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -683,6 +747,8 @@
         "them": "3"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=630770",
+      "recap": "https://goheels.com/news/2026/4/3/mens-tennis-mten-rallies-past-hurricanes-4-3-in-coral-gables",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -705,6 +771,8 @@
         "them": "3"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=626926",
+      "recap": "https://goheels.com/news/2026/4/5/mens-tennis-mten-recap-at-florida-state",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -727,6 +795,8 @@
         "them": "4"
       },
       "stats": "https://sidearmstats.com/duke/mten/",
+      "recap": "https://goheels.com/news/2026/4/11/mens-tennis-mten-recap-at-duke",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -749,6 +819,8 @@
         "them": "0"
       },
       "stats": "https://ioncourt.com/leagues/2026-acc-men's-tennis-championship",
+      "recap": "https://goheels.com/news/2026/4/15/mens-tennis-mten-acc-recap-vs-virginia-tech",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -771,6 +843,8 @@
         "them": "3"
       },
       "stats": "https://ioncourt.com/leagues/2026-acc-men's-tennis-championship",
+      "recap": "https://goheels.com/news/2026/4/16/mens-tennis-mten-acc-recap-vs-clemson",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -793,6 +867,8 @@
         "them": "4"
       },
       "stats": "https://ioncourt.com/leagues/2026-acc-men's-tennis-championship",
+      "recap": "https://goheels.com/news/2026/4/17/mens-tennis-mten-acc-recap-vs-notre-dame",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -815,6 +891,8 @@
         "them": "4"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=658783&vislive=unc",
+      "recap": "https://goheels.com/news/2026/5/1/mens-tennis-mten-ncaa-recap-vs-michigan-state",
+      "event": false,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2025-26"
     },
     {
@@ -833,6 +911,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2026/9/13/womens-tennis-womens-tennis-finishes-strong-showing-on-opening-weekend",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2026-27"
     },
     {
@@ -851,6 +931,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2026/9/13/womens-tennis-womens-tennis-finishes-strong-showing-on-opening-weekend",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2026-27"
     },
     {
@@ -869,6 +951,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2026/9/27/womens-tennis-maltby-zampardo-crowned-ita-all-american-doubles-champions",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2026-27"
     },
     {
@@ -887,6 +971,8 @@
       "note": null,
       "result": null,
       "stats": "https://colleges.wearecollegetennis.com/Competitions/CollegeOfWilliamMaryW/Tournaments/draws/3041299C-4145-4259-B8C3-9648AB77A529",
+      "recap": "https://goheels.com/news/2026/10/11/womens-tennis-womens-tennis-wraps-up-ita-hall-of-fame-classic",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2026-27"
     },
     {
@@ -905,6 +991,8 @@
       "note": null,
       "result": null,
       "stats": "https://ita.matchtennisapp.com/baseapp/ls/?v=tournament&id=3144226",
+      "recap": "https://goheels.com/news/2026/10/20/womens-tennis-womens-tennis-concludes-ita-regionals",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2026-27"
     },
     {
@@ -923,6 +1011,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": null,
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2026-27"
     },
     {
@@ -941,6 +1031,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2026/11/8/womens-tennis-zampardo-qualifies-for-ncaa-championships",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2026-27"
     },
     {
@@ -959,6 +1051,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2026/11/8/womens-tennis-zampardo-qualifies-for-ncaa-championships",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2026-27"
     },
     {
@@ -977,6 +1071,8 @@
       "note": null,
       "result": null,
       "stats": "https://ita.matchtennisapp.com/baseapp/ls/?v=tournament&id=5168941",
+      "recap": "https://goheels.com/news/2026/11/19/womens-tennis-womens-tennis-concludes-play-at-ncaa-singles-doubles-championships",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2026-27"
     },
     {
@@ -995,6 +1091,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/9/14/womens-tennis-tar-heels-concluded-weekend-play-at-kitty-harrison-invitational",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1013,6 +1111,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/9/27/womens-tennis-womens-tennis-wraps-up-itas",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1031,6 +1131,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/10/21/womens-tennis-kajuru-duo-kajuru-maltby-qualify-for-ncaa-championships",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1049,6 +1151,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/10/26/rabman-records-win-womens-tennis-wraps-up-weekend-play",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1067,6 +1171,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": "https://goheels.com/news/2025/11/8/womens-tennis-rabman-qualifies-for-ncaa-singles-championships",
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1085,6 +1191,8 @@
       "note": null,
       "result": null,
       "stats": null,
+      "recap": null,
+      "event": true,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1107,6 +1215,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=630687",
+      "recap": "https://goheels.com/news/2026/1/11/womens-tennis-womens-tennis-downs-campbell-7-0",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1129,6 +1239,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643586",
+      "recap": "https://goheels.com/news/2026/1/17/womens-tennis-womens-tennis-sweeps-saturday-doubleheader",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1151,6 +1263,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643587",
+      "recap": "https://goheels.com/news/2026/1/17/womens-tennis-womens-tennis-sweeps-saturday-doubleheader",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1173,6 +1287,8 @@
         "them": "1"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643588",
+      "recap": "https://goheels.com/news/2026/1/19/womens-tennis-no-3-north-carolina-tops-no-14-virginia-6-1",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1195,6 +1311,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643589",
+      "recap": "https://goheels.com/news/2026/1/24/womens-tennis-womens-tennis-punches-ticket-to-ita-national-team-indoor-championships",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1217,6 +1335,8 @@
         "them": "3"
       },
       "stats": "https://ioncourt.com/ties/697ba79a36cd30e2cc588f89?source=my-teams",
+      "recap": "https://goheels.com/news/2026/1/31/womens-tennis-no-3-womens-tennis-wins-marathon-match-against-no-9-nc-state",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1239,6 +1359,8 @@
         "them": "2"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643590",
+      "recap": "https://goheels.com/news/2026/2/1/womens-tennis-no-3-womens-tennis-downs-no-1-georgia-5-2",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1261,6 +1383,8 @@
         "them": "0"
       },
       "stats": "https://sidearmstats.com/illinois/wten/",
+      "recap": "https://goheels.com/news/2026/2/6/womens-tennis-womens-tennis-tops-illinois-4-0",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1283,6 +1407,8 @@
         "them": "4"
       },
       "stats": "https://ioncourt.com/leagues/ita-d1-women's-national-team-indoor-championships?source=leagues",
+      "recap": "https://goheels.com/news/2026/2/7/womens-tennis-womens-tennis-falls-in-ita-quarterfinals-4-2",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1305,6 +1431,8 @@
         "them": "1"
       },
       "stats": "https://ioncourt.com/leagues/ita-d1-women's-national-team-indoor-championships?source=leagues",
+      "recap": "https://goheels.com/news/2026/2/8/womens-tennis-womens-tennis-takes-down-sooners-4-1",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1327,6 +1455,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643591",
+      "recap": "https://goheels.com/news/2026/2/17/womens-tennis-womens-tennis-cruises-past-elon-7-0",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1349,6 +1479,8 @@
         "them": "0"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=643592",
+      "recap": "https://goheels.com/news/2026/2/20/womens-tennis-womens-tennis-sweeps-syracuse",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1371,6 +1503,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643593",
+      "recap": "https://goheels.com/news/2026/2/22/womens-tennis-womens-tennis-rolls-past-boston-college-4-0",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1393,6 +1527,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=650584",
+      "recap": "https://goheels.com/news/2026/2/24/womens-tennis-womens-tennis-downs-nc-central-7-0",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1415,6 +1551,8 @@
         "them": "2"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=628281",
+      "recap": "https://goheels.com/news/2026/3/1/womens-tennis-womens-tennis-tops-smu",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1437,6 +1575,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643594",
+      "recap": "https://goheels.com/news/2026/3/5/womens-tennis-womens-tennis-cruises-past-unc-greensboro-4-0",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1459,6 +1599,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643595",
+      "recap": "https://goheels.com/news/2026/3/13/womens-tennis-womens-tennis-opens-weekend-with-sweep-over-notre-dame",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1481,6 +1623,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643596",
+      "recap": "https://goheels.com/news/2026/3/15/womens-tennis-womens-tennis-earns-third-consecutive-sweep",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1503,6 +1647,8 @@
         "them": "0"
       },
       "stats": null,
+      "recap": "https://goheels.com/news/2026/3/27/womens-tennis-womens-tennis-opens-weekend-with-sweep-over-virginia-tech",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1525,6 +1671,8 @@
         "them": "4"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=628202",
+      "recap": "https://goheels.com/news/2026/3/29/womens-tennis-womens-tennis-falls-to-no-13-virginia",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1547,6 +1695,8 @@
         "them": "1"
       },
       "stats": "http://sidearmstats.com/duke/wten/",
+      "recap": "https://goheels.com/news/2026/4/1/womens-tennis-womens-tennis-rolls-past-no-24-duke-4-1",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1569,6 +1719,8 @@
         "them": "1"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643597",
+      "recap": "https://goheels.com/news/2026/4/3/womens-tennis-womens-tennis-opens-weekend-with-top-20-win",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1591,6 +1743,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=643598",
+      "recap": "https://goheels.com/news/2026/4/5/womens-tennis-womens-tennis-sweeps-georgia-tech-on-senior-day",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1613,6 +1767,8 @@
         "them": "3"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=630784",
+      "recap": "https://goheels.com/news/2026/4/10/womens-tennis-womens-tennis-opens-road-swing-with-win",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1635,6 +1791,8 @@
         "them": "0"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=626631",
+      "recap": "https://goheels.com/news/2026/4/12/womens-tennis-womens-tennis-concludes-regular-season-with-sweep",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1657,6 +1815,8 @@
         "them": "1"
       },
       "stats": "https://ioncourt.com/leagues/the-2026-acc-women's-tennis-championship",
+      "recap": "https://goheels.com/news/2026/4/17/womens-tennis-womens-tennis-advances-to-acc-tournament-semifinals",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1679,6 +1839,8 @@
         "them": "4"
       },
       "stats": "https://ioncourt.com/leagues/the-2026-acc-women's-tennis-championship",
+      "recap": "https://goheels.com/news/2026/4/18/womens-tennis-womens-tennis-falls-4-2-in-heartbreaker-vs-nc-state-in-acc-semifinals",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1701,6 +1863,8 @@
         "them": "0"
       },
       "stats": "http://stats.statbroadcast.com/broadcast/?id=658706",
+      "recap": "https://goheels.com/news/2026/5/1/womens-tennis-womens-tennis-opens-ncaa-run-with-4-0-rout-of-charleston-southern",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1723,6 +1887,8 @@
         "them": "0"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=658709",
+      "recap": "https://goheels.com/news/2026/5/2/womens-tennis-womens-tennis-advances-to-16th-consecutive-super-regional-in-4-0-win-over-south-carolina",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1745,6 +1911,8 @@
         "them": "2"
       },
       "stats": "https://stats.statbroadcast.com/broadcast/?id=659068",
+      "recap": "https://goheels.com/news/2026/5/8/womens-tennis-womens-tennis-defeats-michigan-in-4-2-super-regional-thriller",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     },
     {
@@ -1767,6 +1935,8 @@
         "them": "4"
       },
       "stats": "https://georgiadogs.com/sports/2017/6/17/sports-w-tennis-spec-rel-vid-stream-html",
+      "recap": "https://goheels.com/news/2026/5/16/womens-tennis-womens-tennis-falls-in-elite-eight-match-4-3",
+      "event": false,
       "url": "https://goheels.com/sports/womens-tennis/schedule/2025-26"
     }
   ],
