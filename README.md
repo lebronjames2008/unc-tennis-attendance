@@ -1,6 +1,6 @@
 # Why don't UNC students go to tennis matches?
 
-An independent student project by **Sibi Santharaam** (UNC '30). Not affiliated with UNC Athletics.
+An independent student project by **Sibi Santharaam** (UNC '30). Not affiliated with UNC Athletics(yet).
 
 ![28 of 32 students surveyed had never been to a UNC tennis match](charts/00_headline.png)
 
