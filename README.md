@@ -72,9 +72,9 @@ Themes were coded by me from the interview transcripts. One interview can mentio
 
 ## The solution
 
-### Prototype: Courtlight
+### Courtlight (live)
 
-A mobile-friendly page that makes UNC tennis easy to find, plan and bring friends to.
+A live, mobile-friendly site that makes UNC tennis easy to find, plan and bring friends to.
 
 - **Live schedule and results.** An automatic job reads the official GoHeels schedule every hour, so new matches, time changes and scores show up on their own.
 - **Add to calendar** with a reminder 2 hours before.
@@ -83,7 +83,7 @@ A mobile-friendly page that makes UNC tennis easy to find, plan and bring friend
 - **Walking directions** from your dorm to the Chewning Tennis Center, UNC's home courts.
 - **Other sports coming soon.**
 
-The 2027 spring schedule isn't posted on GoHeels yet. Until it is, Courtlight shows every real result from last season, including both teams' records, and it will list the spring matches as soon as they appear.
+The 2027 spring schedule isn't posted on GoHeels yet. Until it is, Courtlight shows this fall's tournaments and every result from last season, with a season picker and both teams' records. Spring matches will show up on their own as soon as GoHeels posts them.
 
 ### The plan around it
 
@@ -96,6 +96,8 @@ The 2027 spring schedule isn't posted on GoHeels yet. Until it is, Courtlight sh
 | 34% said the courts are hard to get to | Directions from each dorm, and a group walk from Hinton James before big matches |
 
 ### How to measure success
+
+**Baseline:** 4 of 32 students surveyed (12.5%) have been to a UNC tennis match. Re-run the same survey after the spring season and compare.
 
 - Student attendance at home matches compared with last season
 - Calendar adds and invites sent from Courtlight
