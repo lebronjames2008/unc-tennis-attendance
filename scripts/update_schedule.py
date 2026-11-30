@@ -1,14 +1,15 @@
 """Pull UNC men's and women's tennis schedules from the official GoHeels pages
 and write docs/data/matches.json for the Courtside app.
 
-Runs daily in GitHub Actions. If a page can't be read or parsed, the previous
-data is kept and the error is recorded, so the app never goes blank.
+GoHeels pages embed their schedule as structured data (a Nuxt payload). This
+script reads that payload, so it gets exact dates, home/away, venue, and any
+official promotion. Runs daily in GitHub Actions. If a page can't be read, the
+previous data for that team is kept, so the app never goes blank.
 """
 import json, re, sys, datetime as dt
 from pathlib import Path
 from urllib.request import Request, urlopen
-
-from bs4 import BeautifulSoup
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "data" / "matches.json"
@@ -16,7 +17,9 @@ SOURCES = {
     "mens": "https://goheels.com/sports/mens-tennis/schedule",
     "womens": "https://goheels.com/sports/womens-tennis/schedule",
 }
-UA = "Mozilla/5.0 (student project; schedule reader)"
+ET = ZoneInfo("America/New_York")
+UA = "Mozilla/5.0 (student project; reads public schedule once a day)"
+WRAPPERS = {"Reactive", "ShallowReactive", "Ref", "ShallowRef", "EmptyRef", "NuxtError"}
 
 
 def fetch(url):
@@ -25,61 +28,83 @@ def fetch(url):
         return r.read().decode("utf-8", "replace")
 
 
-def clean(t):
-    return re.sub(r"\s+", " ", t or "").strip()
+def payload(html):
+    m = re.search(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        raise ValueError("schedule data not found on page")
+    return json.loads(m.group(1))
 
 
-def from_jsonld(soup, team, base):
-    """Many athletics sites embed each event as schema.org SportsEvent JSON-LD."""
-    out = []
-    for tag in soup.find_all("script", type="application/ld+json"):
-        try:
-            data = json.loads(tag.string or "")
-        except Exception:
-            continue
-        items = data if isinstance(data, list) else data.get("@graph", [data])
-        for ev in items:
-            if not isinstance(ev, dict) or "Event" not in str(ev.get("@type", "")):
-                continue
-            loc = ev.get("location") or {}
-            if isinstance(loc, list):
-                loc = loc[0] if loc else {}
-            name = clean(ev.get("name"))
-            out.append({
-                "team": team,
-                "name": name,
-                "opponent": clean(re.sub(r"(?i)^(north carolina|unc)\s*(vs\.?|at)\s*", "", name)),
-                "start": ev.get("startDate"),
-                "end": ev.get("endDate"),
-                "location": clean(loc.get("name") if isinstance(loc, dict) else str(loc)),
-                "home": None,
-                "url": ev.get("url") or base,
-            })
-    return out
+def is_ref(x):
+    return isinstance(x, int) and not isinstance(x, bool)
 
 
-def from_sidearm(soup, team, base):
-    """Fallback: read the schedule list markup."""
-    out = []
-    for li in soup.select("li.sidearm-schedule-game, .s-game-card"):
-        cls = " ".join(li.get("class", []))
-        opp = li.select_one(".sidearm-schedule-game-opponent-name, .s-game-card__header__team")
-        date = li.select_one(".sidearm-schedule-game-opponent-date, .s-game-card__header__game-date")
-        loc = li.select_one(".sidearm-schedule-game-location, .s-game-card__header__game-location")
-        link = li.find("a", href=True)
-        out.append({
-            "team": team,
-            "name": clean(opp.get_text(" ") if opp else ""),
-            "opponent": clean(opp.get_text(" ") if opp else ""),
-            "dateText": clean(date.get_text(" ") if date else ""),
-            "start": None,
-            "end": None,
-            "location": clean(loc.get_text(" ") if loc else ""),
-            "home": "home" in cls if ("home" in cls or "away" in cls) else None,
-            "url": (link["href"] if link and link["href"].startswith("http")
-                    else (f"https://goheels.com{link['href']}" if link else base)),
-        })
-    return [e for e in out if e["opponent"]]
+def resolver(arr):
+    memo = {}
+
+    def r(i, depth=0):
+        if depth > 60:
+            return None
+        if i in memo:
+            return memo[i]
+        v = arr[i]
+        if isinstance(v, list):
+            if v and isinstance(v[0], str) and v[0] in WRAPPERS:
+                out = r(v[1], depth + 1) if len(v) > 1 else None
+            elif v and v[0] == "Date":
+                out = v[1]
+            elif v and v[0] in ("Set", "Map"):
+                out = [r(x, depth + 1) for x in v[1:] if is_ref(x)]
+            else:
+                out = [r(x, depth + 1) if is_ref(x) else x for x in v]
+        elif isinstance(v, dict):
+            out = {}
+            memo[i] = out
+            for k, x in v.items():
+                out[k] = r(x, depth + 1) if is_ref(x) else x
+        else:
+            out = v
+        memo[i] = out
+        return out
+
+    return r
+
+
+def games(arr):
+    r = resolver(arr)
+    seen = {}
+    for i, v in enumerate(arr):
+        if isinstance(v, dict) and {"date", "opponent", "location_indicator"} <= set(v):
+            g = r(i)
+            if isinstance(g, dict) and g.get("id") not in seen:
+                seen[g.get("id")] = g
+    return list(seen.values())
+
+
+def iso(local):
+    if not local:
+        return None
+    return dt.datetime.fromisoformat(local).replace(tzinfo=ET).isoformat()
+
+
+def to_match(g, team):
+    opp = g.get("opponent") or {}
+    fac = g.get("facility") or {}
+    promo = g.get("promotion") or g.get("promotion_caption")
+    time_text = (g.get("time") or "").strip()
+    return {
+        "id": f"{team}-{g.get('id')}",
+        "team": team,
+        "opponent": opp.get("title") or g.get("event_name") or "TBA",
+        "start": iso(g.get("date")),
+        "end": iso(g.get("enddate")),
+        "timeText": "" if g.get("tbd") else time_text,
+        "home": g.get("location_indicator") == "H",
+        "location": ", ".join(x for x in [fac.get("title"), g.get("location")] if x),
+        "conference": bool(g.get("conference")),
+        "promo": promo if isinstance(promo, str) and promo.strip() else None,
+        "url": f"https://goheels.com/sports/{team}-tennis/schedule",
+    }
 
 
 def main():
@@ -88,16 +113,12 @@ def main():
               "source": SOURCES, "matches": [], "errors": []}
     for team, url in SOURCES.items():
         try:
-            soup = BeautifulSoup(fetch(url), "html.parser")
-            events = from_jsonld(soup, team, url) or from_sidearm(soup, team, url)
-            if not events:
-                raise ValueError("no events found on page")
-            for e in events:
-                loc = (e.get("location") or "").lower()
-                if e["home"] is None:
-                    e["home"] = "chapel hill" in loc or "cone-kenfield" in loc or "chewning" in loc
-            result["matches"] += events
-            print(f"{team}: {len(events)} events")
+            gs = games(payload(fetch(url)))
+            if not gs:
+                raise ValueError("no games found in schedule data")
+            ms = sorted((to_match(g, team) for g in gs), key=lambda m: m["start"] or "")
+            result["matches"] += ms
+            print(f"{team}: {len(ms)} events")
         except Exception as ex:
             result["errors"].append(f"{team}: {ex}")
             result["matches"] += [m for m in old.get("matches", []) if m.get("team") == team]

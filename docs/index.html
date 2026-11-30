@@ -111,7 +111,7 @@ function nextDay(days, hour) { const d = new Date(); d.setDate(d.getDate()+days)
 
 function toast(msg) { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
 function teamName(t) { return t==="mens" ? "Men's tennis" : "Women's tennis"; }
-function fmt(d) { return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}) + " · " + d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}); }
+function fmt(d, m) { const day = d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}); if (m && !m.example) return day + " · " + (m.timeText || "Time TBA"); return day + " · " + d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}); }
 function countdown(d) {
   const ms = d - new Date(); if (ms <= 0) return ["Now","live"];
   const days = Math.floor(ms/864e5); if (days >= 1) return [days, days===1?"day":"days"];
@@ -121,8 +121,11 @@ function countdown(d) {
 function ics(m) {
   const s = new Date(m.start), e = m.end ? new Date(m.end) : new Date(s.getTime()+3*36e5);
   const z = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const day = d => d.toLocaleDateString("en-CA",{timeZone:"America/New_York"}).replace(/-/g,"");
+  const allDay = !m.example && !m.timeText;
+  const when = allDay ? [`DTSTART;VALUE=DATE:${day(s)}`,`DTEND;VALUE=DATE:${day(new Date(e.getTime()+864e5))}`] : [`DTSTART:${z(s)}`,`DTEND:${z(e)}`];
   const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Courtside//EN","BEGIN:VEVENT",
-    `UID:${m.id}@courtside`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(s)}`,`DTEND:${z(e)}`,
+    `UID:${m.id}@courtside`,`DTSTAMP:${z(new Date())}`,...when,
     `SUMMARY:UNC ${teamName(m.team)} vs ${m.opponent}`,`LOCATION:${m.location||VENUE}`,
     `DESCRIPTION:${m.url ? "Official info: "+m.url : "Found on Courtside"}`,
     "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:UNC tennis match in 2 hours","END:VALARM",
@@ -134,7 +137,7 @@ function ics(m) {
 }
 
 async function invite(m) {
-  const text = `I'm going to UNC ${teamName(m.team)} vs ${m.opponent} on ${fmt(new Date(m.start))}. Come with me?`;
+  const text = `I'm going to UNC ${teamName(m.team)} vs ${m.opponent} on ${fmt(new Date(m.start), m)}. Come with me?`;
   const url = location.href.split("#")[0] + "#" + m.id;
   if (navigator.share) { try { await navigator.share({title:"UNC tennis", text, url}); return; } catch(e) { return; } }
   await navigator.clipboard.writeText(text + " " + url); toast("Invite copied. Paste it in your group chat.");
@@ -154,8 +157,8 @@ function card(m) {
   el.innerHTML = `
     <div class="row">
       <div>
-        <div class="when">${fmt(d)}</div>
-        <div class="opp">${m.home ? "vs" : "at"} ${m.opponent}</div>
+        <div class="when">${fmt(d, m)}</div>
+        <div class="opp">${m.home ? "vs" : "at"} ${m.opponent}</div>${m.conference ? "" : ""}
         <div class="where">${m.location || VENUE}</div>
       </div>
       <div class="count"><b>${n}</b><span>${unit}</span></div>
