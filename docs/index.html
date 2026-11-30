@@ -2,210 +2,325 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Courtside: UNC tennis, made easy to find</title>
-<meta name="description" content="A student concept that makes UNC tennis matches easy to find, plan and bring friends to.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Courtside | UNC tennis, easy to find</title>
+<meta name="description" content="Find the next UNC tennis match, add it to your calendar and bring your friends. A student concept built from student research.">
+<meta name="theme-color" content="#13294B">
 <style>
-  :root { --navy:#13294B; --blue:#7BAFD4; --sky:#EAF3FA; --ink:#1F2328; --muted:#5C6670; --line:#E3E7EB; --card:#fff; --bg:#F6F8FA; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
-  header { background:var(--navy); color:#fff; padding:28px 20px 22px; }
-  .wrap { max-width:720px; margin:0 auto; }
-  .brand { font-weight:800; font-size:28px; letter-spacing:-0.5px; }
-  .brand span { color:var(--blue); }
-  .tag { margin:6px 0 0; color:#C9DDEE; font-size:15px; }
-  .notice { margin-top:14px; font-size:12.5px; color:#AFC6DA; }
-  nav.sports { display:flex; gap:8px; overflow-x:auto; padding:14px 20px; background:#fff; border-bottom:1px solid var(--line); }
-  .sport { flex:none; border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-size:14px; color:var(--muted); }
-  .sport.active { background:var(--navy); border-color:var(--navy); color:#fff; font-weight:600; }
-  .sport small { font-size:11px; }
-  main { padding:18px 20px 60px; }
-  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
-  select, .chk { font:inherit; font-size:14px; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#fff; color:var(--ink); }
-  .chk { display:flex; gap:6px; align-items:center; }
-  .status { font-size:13px; color:var(--muted); margin:0 0 12px; }
-  .banner { background:var(--sky); border:1px solid #CFE2F1; border-radius:12px; padding:12px 14px; font-size:14px; margin-bottom:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; }
-  .row { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
-  .when { font-size:13px; color:var(--muted); }
-  .opp { font-size:19px; font-weight:700; margin:4px 0 2px; }
-  .where { font-size:13.5px; color:var(--muted); }
-  .count { text-align:right; flex:none; }
-  .count b { display:block; font-size:22px; color:var(--navy); }
-  .count span { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
-  .pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-  .pill { font-size:12px; border-radius:999px; padding:3px 9px; background:#F0F2F4; color:var(--muted); }
-  .pill.home { background:var(--sky); color:var(--navy); font-weight:600; }
-  .pill.promo { background:#FFF4D6; color:#6B4E00; font-weight:600; }
-  .pill.example { background:#FDE8E8; color:#8A1F1F; font-weight:700; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-  button, a.btn { font:inherit; font-size:14px; border-radius:10px; padding:9px 12px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
-  button.primary { background:var(--navy); color:#fff; border-color:var(--navy); font-weight:600; }
-  button.going { background:#E7F6EC; border-color:#BFE5CB; color:#14532D; font-weight:600; }
-  .empty { text-align:center; color:var(--muted); padding:30px 10px; }
-  footer { font-size:12.5px; color:var(--muted); text-align:center; padding:20px; }
-  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 14px; border-radius:10px; font-size:14px; opacity:0; transition:opacity .2s; pointer-events:none; }
-  .toast.show { opacity:1; }
-  h2 { font-size:15px; margin:22px 0 10px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
+  @font-face { font-family: "Anton"; src: url("fonts/Anton.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/DMSans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+  :root {
+    --navy: #13294B; --court: #2C5F8A; --carolina: #7BAFD4; --ball: #DFF26B;
+    --paper: #F4F8FB; --line: #D5E1EC; --muted: #5A6B80; --white: #fff;
+    --display: "Anton", Impact, "Arial Narrow", sans-serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--navy); font: 16px/1.5 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ball); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  .bar { background: var(--navy); color: var(--white); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .logo { font-family: var(--display); font-size: 26px; letter-spacing: .5px; line-height: 1; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo svg { flex: none; }
+  .sports { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .sports span { flex: none; font-size: 13px; padding: 5px 10px; border-radius: 999px; color: #9FB6CC; border: 1px solid #2A4268; }
+  .sports .on { background: var(--white); color: var(--navy); border-color: var(--white); font-weight: 600; }
+
+  .hero { position: relative; background: var(--court); color: var(--white); overflow: hidden; }
+  .hero svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .wrap { position: relative; padding-top: 34px; padding-bottom: 34px; }
+  .kicker { font-size: 14px; color: #CFE1F0; margin: 0 0 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .chip { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 7px; background: var(--ball); color: var(--navy); }
+  .chip.warn { background: #FFE1E1; color: #8A1F1F; }
+  .matchup { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 11vw, 76px); line-height: .95; letter-spacing: .5px; margin: 6px 0 12px; text-transform: uppercase; }
+  .matchup small { display: block; font-size: .4em; color: var(--carolina); letter-spacing: 1px; margin-bottom: 6px; }
+  .meta { color: #E3EEF7; margin: 0; }
+  .clock { display: flex; gap: 8px; margin: 22px 0 24px; }
+  .clock div { background: var(--navy); border-radius: 10px; padding: 10px 12px 8px; min-width: 76px; text-align: center; }
+  .clock b { display: block; font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .clock span { font-size: 12px; color: #9FB6CC; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { font: 600 15px/1 var(--body); border-radius: 12px; padding: 13px 16px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .btn.ball { background: var(--ball); color: var(--navy); }
+  .btn.ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,.55); }
+  .btn.line { background: var(--white); color: var(--navy); border-color: var(--line); font-size: 14px; padding: 11px 13px; }
+  .btn.going { background: #E5F5E9; color: #14532D; border-color: #BFE3C8; }
+  .btn:active { transform: translateY(1px); }
+
+  .why { background: var(--white); border-bottom: 1px solid var(--line); }
+  .why .wrap { display: flex; gap: 16px; align-items: center; padding-top: 16px; padding-bottom: 16px; }
+  .why .num { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--court); flex: none; }
+  .why p { margin: 0; font-size: 15px; color: var(--muted); }
+  .why p a { color: var(--navy); font-weight: 600; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 28px 0 14px; }
+  .controls h2 { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .5px; margin: 0; text-transform: uppercase; }
+  .seg { display: inline-flex; background: #E4ECF4; border-radius: 12px; padding: 4px; }
+  .seg button { font: 600 14px/1 var(--body); border: 0; background: transparent; color: var(--muted); padding: 9px 12px; border-radius: 9px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--white); color: var(--navy); box-shadow: 0 1px 2px rgba(19,41,75,.15); }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 16px; font-size: 14px; color: var(--muted); align-items: center; }
+  .opts label { display: inline-flex; gap: 8px; align-items: center; }
+  .opts select { font: inherit; color: var(--navy); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--white); }
+  .status { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .note { background: #EAF3FA; border-left: 4px solid var(--carolina); border-radius: 8px; padding: 12px 14px; font-size: 14.5px; margin-bottom: 16px; }
+
+  .month { font-size: 14px; font-weight: 700; color: var(--muted); margin: 18px 0 8px; }
+  .fixtures { background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .fx { border-top: 1px solid var(--line); }
+  .fx:first-child { border-top: 0; }
+  .fx-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 16px; width: 100%; text-align: left; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+  .date { text-align: center; border-right: 1px solid var(--line); padding-right: 12px; }
+  .date b { display: block; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; }
+  .date span { font-size: 12px; color: var(--muted); }
+  .opp { font-weight: 700; font-size: 17px; line-height: 1.25; }
+  .sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .tag { font-size: 12px; border-radius: 6px; padding: 2px 7px; background: #EEF3F8; color: var(--muted); }
+  .tag.home { background: #DCEBF7; color: var(--navy); font-weight: 600; }
+  .tag.promo { background: #F2F9C4; color: #3D4A00; font-weight: 600; }
+  .tag.ex { background: #FFE1E1; color: #8A1F1F; font-weight: 700; }
+  .chev { color: var(--muted); transition: transform .2s; }
+  .fx[open-row] .chev { transform: rotate(90deg); }
+  .fx-actions { display: none; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px 94px; }
+  .fx[open-row] .fx-actions { display: flex; }
+  .empty { padding: 26px 16px; text-align: center; color: var(--muted); }
+
+  footer { padding: 34px 0 48px; font-size: 13.5px; color: var(--muted); }
+  footer a { font-weight: 600; color: var(--navy); }
+  .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); background: var(--navy); color: var(--white); padding: 11px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; max-width: 90vw; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 520px) {
+    .bar .wrap { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .fx-row { grid-template-columns: 54px 1fr auto; gap: 12px; }
+    .fx-actions { padding-left: 16px; }
+    .clock div { min-width: 0; flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header>
+<header class="bar">
   <div class="wrap">
-    <div class="brand">Court<span>side</span></div>
-    <p class="tag">Never miss a UNC tennis match. Find one, add it to your calendar, bring your friends.</p>
-    <p class="notice">Student concept by Sibi Santharaam. Not affiliated with UNC Athletics. Schedule data comes from the official GoHeels site.</p>
+    <a class="logo" href="./" aria-label="Courtside home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#DFF26B"/><path d="M4.5 5.5c4 3.5 4 11.5 0 15M21.5 5.5c-4 3.5-4 11.5 0 15" stroke="#13294B" stroke-width="1.8" fill="none"/></svg>
+      Courtside
+    </a>
+    <nav class="sports" aria-label="Sports">
+      <span class="on">Tennis</span><span>Basketball soon</span><span>Soccer soon</span><span>Volleyball soon</span><span>Baseball soon</span>
+    </nav>
   </div>
 </header>
 
-<nav class="sports wrap" aria-label="Sports">
-  <span class="sport active">🎾 Tennis</span>
-  <span class="sport">Basketball <small>soon</small></span>
-  <span class="sport">Soccer <small>soon</small></span>
-  <span class="sport">Volleyball <small>soon</small></span>
-  <span class="sport">Baseball <small>soon</small></span>
-</nav>
+<section class="hero" aria-labelledby="next-title">
+  <svg class="lines" viewBox="0 0 760 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3">
+      <rect x="430" y="-40" width="300" height="520"/>
+      <line x1="467" y1="-40" x2="467" y2="480"/><line x1="693" y1="-40" x2="693" y2="480"/>
+      <line x1="467" y1="110" x2="693" y2="110"/><line x1="467" y1="330" x2="693" y2="330"/>
+      <line x1="580" y1="110" x2="580" y2="330"/>
+    </g>
+    <line x1="400" y1="220" x2="760" y2="220" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-dasharray="2 6"/>
+  </svg>
+  <div class="wrap" id="hero"><p class="kicker">Loading the next match…</p></div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="num">63%</div>
+    <p>of UNC students we surveyed didn't know when tennis matches were. Courtside puts every match one tap from your calendar. <a href="https://github.com/lebronjames2008/unc-tennis-attendance">See the research</a></p>
+  </div>
+</section>
 
 <main class="wrap">
   <div class="controls">
-    <select id="team" aria-label="Team">
-      <option value="all">Men's and women's</option>
-      <option value="mens">Men's tennis</option>
-      <option value="womens">Women's tennis</option>
-    </select>
-    <label class="chk"><input type="checkbox" id="homeOnly" checked> Home matches only</label>
-    <select id="dorm" aria-label="Where you live">
-      <option value="">Directions from...</option>
-      <option>Hinton James Residence Hall</option>
-      <option>Ehringhaus Residence Hall</option>
-      <option>Craige Residence Hall</option>
-      <option>Morrison Residence Hall</option>
-      <option>Granville Towers</option>
-      <option>Old Well, Chapel Hill</option>
-    </select>
+    <h2>Schedule</h2>
+    <div class="seg" role="group" aria-label="Team">
+      <button data-team="all" aria-pressed="true">All</button>
+      <button data-team="mens" aria-pressed="false">Men</button>
+      <button data-team="womens" aria-pressed="false">Women</button>
+    </div>
   </div>
-  <p class="status" id="status">Loading the official schedule…</p>
-  <div id="banner"></div>
+  <div class="opts">
+    <label><input type="checkbox" id="homeOnly" checked> Home matches only</label>
+    <label>Walking from
+      <select id="dorm">
+        <option value="">Choose your dorm</option>
+        <option>Hinton James Residence Hall</option>
+        <option>Ehringhaus Residence Hall</option>
+        <option>Craige Residence Hall</option>
+        <option>Morrison Residence Hall</option>
+        <option>Granville Towers</option>
+        <option>Carolina Union</option>
+      </select>
+    </label>
+  </div>
+  <p class="status" id="status"></p>
+  <div id="note"></div>
   <div id="list"></div>
 </main>
 
 <footer>
-  Built from 32 survey responses and 16 interviews with UNC students.<br>
-  <a href="https://github.com/lebronjames2008/unc-tennis-attendance">See the research on GitHub</a>
+  <div class="wrap">
+    Courtside is a student concept by Sibi Santharaam, built from 32 survey responses and 16 interviews with UNC students. It is not affiliated with UNC Athletics. Match data comes from the official GoHeels schedule and is checked every day.
+    <br><br><a href="https://github.com/lebronjames2008/unc-tennis-attendance">Research and code on GitHub</a>
+  </div>
 </footer>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const VENUE = "Chewning Tennis Center, 211 Friday Center Dr, Chapel Hill, NC";
 const $ = s => document.querySelector(s);
 const going = JSON.parse(localStorage.getItem("courtside-going") || "{}");
-let promos = {};
+let team = "all", DATA = { matches: [] }, promos = {};
 
-// Shown only while the official spring schedule isn't posted yet, so the design can be tried.
+function at(days, hour) { const d = new Date(); d.setDate(d.getDate() + days); d.setHours(hour, 0, 0, 0); return d.toISOString(); }
+// Shown only until GoHeels posts the spring schedule, so the design can be tried.
 const EXAMPLES = [
-  { id:"ex1", team:"womens", opponent:"Example opponent A", start:nextDay(6, 13), home:true, location:VENUE, example:true, promo:"Free T-shirts for the first 100 students" },
-  { id:"ex2", team:"mens", opponent:"Example opponent B", start:nextDay(9, 17), home:true, location:VENUE, example:true, promo:"Student night: bring 3 friends, get bonus rewards points" },
-  { id:"ex3", team:"womens", opponent:"Example opponent C", start:nextDay(13, 12), home:true, location:VENUE, example:true },
+  { id: "ex1", team: "womens", opponent: "Example opponent A", start: at(6, 13), home: true, location: "Chewning Tennis Center, Chapel Hill", example: true, promo: "Free T-shirts for the first 100 students" },
+  { id: "ex2", team: "mens", opponent: "Example opponent B", start: at(9, 17), home: true, location: "Chewning Tennis Center, Chapel Hill", example: true, promo: "Student night: bring 3 friends for bonus rewards points" },
+  { id: "ex3", team: "womens", opponent: "Example opponent C", start: at(13, 12), home: true, location: "Chewning Tennis Center, Chapel Hill", example: true },
+  { id: "ex4", team: "mens", opponent: "Example opponent D", start: at(16, 14), home: false, location: "Away", example: true },
 ];
-function nextDay(days, hour) { const d = new Date(); d.setDate(d.getDate()+days); d.setHours(hour,0,0,0); return d.toISOString(); }
 
-function toast(msg) { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
-function teamName(t) { return t==="mens" ? "Men's tennis" : "Women's tennis"; }
-function fmt(d, m) { const day = d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}); if (m && !m.example) return day + " · " + (m.timeText || "Time TBA"); return day + " · " + d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}); }
-function countdown(d) {
-  const ms = d - new Date(); if (ms <= 0) return ["Now","live"];
-  const days = Math.floor(ms/864e5); if (days >= 1) return [days, days===1?"day":"days"];
-  const h = Math.floor(ms/36e5); return [h || "<1", "hours"];
-}
+const teamName = t => t === "mens" ? "Men's tennis" : "Women's tennis";
+const timeOf = (d, m) => m.example ? d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : (m.timeText || "Time TBA");
+const dayOf = d => d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2400); }
 
-function ics(m) {
-  const s = new Date(m.start), e = m.end ? new Date(m.end) : new Date(s.getTime()+3*36e5);
-  const z = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-  const day = d => d.toLocaleDateString("en-CA",{timeZone:"America/New_York"}).replace(/-/g,"");
+function addToCalendar(m) {
+  const s = new Date(m.start), e = m.end ? new Date(m.end) : new Date(s.getTime() + 3 * 36e5);
+  const z = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const day = d => d.toLocaleDateString("en-CA", { timeZone: "America/New_York" }).replace(/-/g, "");
   const allDay = !m.example && !m.timeText;
-  const when = allDay ? [`DTSTART;VALUE=DATE:${day(s)}`,`DTEND;VALUE=DATE:${day(new Date(e.getTime()+864e5))}`] : [`DTSTART:${z(s)}`,`DTEND:${z(e)}`];
-  const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Courtside//EN","BEGIN:VEVENT",
-    `UID:${m.id}@courtside`,`DTSTAMP:${z(new Date())}`,...when,
-    `SUMMARY:UNC ${teamName(m.team)} vs ${m.opponent}`,`LOCATION:${m.location||VENUE}`,
-    `DESCRIPTION:${m.url ? "Official info: "+m.url : "Found on Courtside"}`,
-    "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:UNC tennis match in 2 hours","END:VALARM",
-    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const when = allDay ? [`DTSTART;VALUE=DATE:${day(s)}`, `DTEND;VALUE=DATE:${day(new Date(e.getTime() + 864e5))}`] : [`DTSTART:${z(s)}`, `DTEND:${z(e)}`];
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Courtside//EN", "BEGIN:VEVENT", `UID:${m.id}@courtside`, `DTSTAMP:${z(new Date())}`, ...when,
+    `SUMMARY:UNC ${teamName(m.team)} ${m.home ? "vs" : "at"} ${m.opponent}`, `LOCATION:${m.home ? VENUE : m.location || ""}`,
+    `DESCRIPTION:${m.url ? "Official schedule: " + m.url : "Found on Courtside"}`,
+    "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:UNC tennis match in 2 hours", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([body],{type:"text/calendar"}));
-  a.download = `unc-tennis-${m.id}.ics`; a.click();
-  toast("Added. You'll get a reminder 2 hours before.");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = `unc-tennis-${m.id}.ics`; a.click();
+  toast("Added to calendar. You'll get a reminder 2 hours before.");
 }
 
 async function invite(m) {
-  const text = `I'm going to UNC ${teamName(m.team)} vs ${m.opponent} on ${fmt(new Date(m.start), m)}. Come with me?`;
+  const text = `I'm going to UNC ${teamName(m.team)} ${m.home ? "vs" : "at"} ${m.opponent} on ${dayOf(new Date(m.start))}. Want to come?`;
   const url = location.href.split("#")[0] + "#" + m.id;
-  if (navigator.share) { try { await navigator.share({title:"UNC tennis", text, url}); return; } catch(e) { return; } }
-  await navigator.clipboard.writeText(text + " " + url); toast("Invite copied. Paste it in your group chat.");
+  if (navigator.share) { try { await navigator.share({ title: "UNC tennis", text, url }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); toast("Invite copied. Paste it in your group chat."); } catch (e) { toast(text); }
 }
 
-function toggleGoing(m, btn) {
+function setGoing(m) {
   going[m.id] = !going[m.id]; localStorage.setItem("courtside-going", JSON.stringify(going));
-  btn.className = going[m.id] ? "going" : ""; btn.textContent = going[m.id] ? "✓ I'm going" : "I'm going";
-  if (going[m.id]) toast("Nice. Invite a friend so you don't go alone.");
+  document.querySelectorAll(`[data-going="${m.id}"]`).forEach(b => { b.classList.toggle("going", !!going[m.id]); b.textContent = going[m.id] ? "✓ You're going" : "I'm going"; });
+  if (going[m.id]) toast("Saved. Invite someone so you're not going alone.");
 }
 
-function card(m) {
-  const d = new Date(m.start), [n, unit] = countdown(d);
-  const dorm = $("#dorm").value;
-  const promo = m.promo || promos[m.id];
-  const el = document.createElement("div"); el.className="card"; el.id=m.id;
-  el.innerHTML = `
-    <div class="row">
+function directions() {
+  const from = $("#dorm").value;
+  return `https://www.google.com/maps/dir/?api=1&travelmode=walking${from ? "&origin=" + encodeURIComponent(from + ", Chapel Hill, NC") : ""}&destination=${encodeURIComponent(VENUE)}`;
+}
+
+function actions(m, hero) {
+  const box = document.createElement("div"); box.className = hero ? "cta" : "fx-actions";
+  const mk = (cls, label, fn, href) => {
+    const el = document.createElement(href ? "a" : "button"); el.className = "btn " + cls; el.textContent = label;
+    if (href) { el.href = href; el.target = "_blank"; el.rel = "noopener"; } else el.onclick = e => { e.stopPropagation(); fn(); };
+    box.appendChild(el); return el;
+  };
+  mk(hero ? "ball" : "line", "Add to calendar", () => addToCalendar(m));
+  const g = mk((hero ? "ghost" : "line") + (going[m.id] ? " going" : ""), going[m.id] ? "✓ You're going" : "I'm going", () => setGoing(m));
+  g.dataset.going = m.id;
+  mk(hero ? "ghost" : "line", "Invite friends", () => invite(m));
+  if (m.home) mk(hero ? "ghost" : "line", "Directions", null, directions());
+  if (m.url && !hero) mk("line", "Official schedule", null, m.url);
+  return box;
+}
+
+function renderHero(m, isExample) {
+  const hero = $("#hero"); hero.innerHTML = "";
+  if (!m) { hero.innerHTML = `<p class="kicker">No upcoming matches for this filter.</p><h1 class="matchup" id="next-title">Check back soon</h1>`; return; }
+  const d = new Date(m.start);
+  hero.insertAdjacentHTML("beforeend", `
+    <p class="kicker">${m.home ? "Next home match" : "Next match"} ${isExample ? '<span class="chip warn">Example</span>' : ""} ${m.promo ? '<span class="chip">🎁 Giveaway</span>' : ""}</p>
+    <h1 class="matchup" id="next-title"><small>${teamName(m.team)}</small>UNC ${m.home ? "vs" : "at"}<br>${m.opponent}</h1>
+    <p class="meta">${dayOf(d)} at ${timeOf(d, m)}, ${m.home ? "Chewning Tennis Center" : m.location}</p>
+    ${m.promo ? `<p class="meta" style="margin-top:4px">${m.promo}</p>` : ""}
+    <div class="clock" id="clock" aria-label="Time until the match"></div>`);
+  hero.appendChild(actions(m, true));
+  tick(d);
+}
+
+function tick(d) {
+  const draw = () => {
+    const el = $("#clock"); if (!el) return;
+    const ms = Math.max(0, d - new Date());
+    const days = Math.floor(ms / 864e5), hrs = Math.floor(ms / 36e5) % 24, min = Math.floor(ms / 6e4) % 60;
+    el.innerHTML = [[days, "days"], [hrs, "hours"], [min, "minutes"]].map(([n, l]) => `<div><b>${String(n).padStart(2, "0")}</b><span>${l}</span></div>`).join("");
+  };
+  draw(); clearInterval(tick.i); tick.i = setInterval(draw, 30000);
+}
+
+function row(m) {
+  const d = new Date(m.start), promo = m.promo || promos[m.id];
+  const fx = document.createElement("div"); fx.className = "fx"; fx.id = m.id;
+  fx.innerHTML = `
+    <button class="fx-row" aria-expanded="false">
+      <div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString(undefined, { weekday: "short" })}</span></div>
       <div>
-        <div class="when">${fmt(d, m)}</div>
-        <div class="opp">${m.home ? "vs" : "at"} ${m.opponent}</div>${m.conference ? "" : ""}
-        <div class="where">${m.location || VENUE}</div>
+        <div class="opp">${m.home ? "vs" : "at"} ${m.opponent}</div>
+        <div class="sub">${timeOf(d, m)}, ${m.home ? "Chewning Tennis Center" : m.location}</div>
+        <div class="tags">
+          ${m.example ? '<span class="tag ex">Example match</span>' : ""}
+          <span class="tag">${teamName(m.team)}</span>
+          ${m.home ? '<span class="tag home">Home</span>' : '<span class="tag">Away</span>'}
+          ${promo ? `<span class="tag promo">🎁 ${promo}</span>` : ""}
+        </div>
       </div>
-      <div class="count"><b>${n}</b><span>${unit}</span></div>
-    </div>
-    <div class="pills">
-      ${m.example ? '<span class="pill example">EXAMPLE, not a real match</span>' : ""}
-      <span class="pill">${teamName(m.team)}</span>
-      ${m.home ? '<span class="pill home">Home match</span>' : '<span class="pill">Away</span>'}
-      ${promo ? `<span class="pill promo">🎁 ${promo}</span>` : ""}
-    </div>
-    <div class="actions">
-      <button class="primary" data-a="cal">Add to calendar</button>
-      <button class="${going[m.id] ? "going" : ""}" data-a="go">${going[m.id] ? "✓ I'm going" : "I'm going"}</button>
-      <button data-a="inv">Invite friends</button>
-      ${m.home ? `<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking${dorm ? "&origin="+encodeURIComponent(dorm+", Chapel Hill, NC") : ""}&destination=${encodeURIComponent(VENUE)}">Directions</a>` : ""}
-      ${m.url ? `<a class="btn" target="_blank" rel="noopener" href="${m.url}">Official info</a>` : ""}
-    </div>`;
-  el.querySelector('[data-a="cal"]').onclick = () => ics(m);
-  el.querySelector('[data-a="go"]').onclick = e => toggleGoing(m, e.target);
-  el.querySelector('[data-a="inv"]').onclick = () => invite(m);
-  return el;
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    </button>`;
+  fx.appendChild(actions({ ...m, promo }, false));
+  const btn = fx.querySelector(".fx-row");
+  btn.onclick = () => { const open = fx.toggleAttribute("open-row"); btn.setAttribute("aria-expanded", open); };
+  return fx;
 }
 
-let DATA = { matches: [] };
 function render() {
-  const team = $("#team").value, homeOnly = $("#homeOnly").checked, now = new Date();
-  const real = (DATA.matches || []).filter(m => m.start).map((m,i) => ({...m, id: m.id || `m${i}`}))
-    .filter(m => new Date(m.end || m.start) >= now)
-    .filter(m => team==="all" || m.team===team).filter(m => !homeOnly || m.home)
-    .sort((a,b) => new Date(a.start) - new Date(b.start));
+  const homeOnly = $("#homeOnly").checked, now = new Date();
+  const real = (DATA.matches || []).filter(m => m.start && new Date(m.end || m.start) >= now);
+  const isExample = real.length === 0;
+  const pool = (isExample ? EXAMPLES : real).filter(m => team === "all" || m.team === team).sort((a, b) => new Date(a.start) - new Date(b.start));
+  const shown = pool.filter(m => !homeOnly || m.home);
+  renderHero(shown[0] || pool[0], isExample);
+  $("#note").innerHTML = isExample ? `<div class="note"><b>The spring schedule isn't posted yet.</b> Courtside checks GoHeels every day and fills in real matches the moment they appear. The matches below are examples of how it will look.</div>` : "";
   const list = $("#list"); list.innerHTML = "";
-  $("#banner").innerHTML = "";
-  if (real.length) { real.forEach(m => list.appendChild(card(m))); return; }
-  $("#banner").innerHTML = `<div class="banner"><b>The official spring schedule isn't posted yet.</b> This page checks GoHeels every day and will fill in automatically once it is. Until then, here's how a match will look:</div>`;
-  EXAMPLES.filter(m => team==="all" || m.team===team).forEach(m => list.appendChild(card(m)));
+  if (!shown.length) { list.innerHTML = `<div class="fixtures"><div class="empty">No matches for this filter. Try turning off "Home matches only."</div></div>`; return; }
+  let month = "", box;
+  shown.forEach(m => {
+    const mo = new Date(m.start).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    if (mo !== month) { month = mo; list.insertAdjacentHTML("beforeend", `<div class="month">${mo}</div>`); box = document.createElement("div"); box.className = "fixtures"; list.appendChild(box); }
+    box.appendChild(row(m));
+  });
 }
+
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  team = b.dataset.team; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
+});
+["#homeOnly", "#dorm"].forEach(s => $(s).addEventListener("change", render));
 
 Promise.all([
-  fetch("data/matches.json", {cache:"no-store"}).then(r => r.json()).catch(() => ({matches:[]})),
-  fetch("data/promos.json", {cache:"no-store"}).then(r => r.json()).catch(() => ({})),
+  fetch("data/matches.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({ matches: [] })),
+  fetch("data/promos.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({})),
 ]).then(([d, p]) => {
   DATA = d; promos = p;
-  $("#status").textContent = d.updated ? `Checked GoHeels ${new Date(d.updated).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}` : "Waiting for the first schedule check.";
+  $("#status").textContent = d.updated ? `Schedule checked with GoHeels ${new Date(d.updated).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : "";
   render();
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView({behavior:"smooth"});
+  if (location.hash) { const el = document.querySelector(location.hash); if (el) { el.setAttribute("open-row", ""); el.scrollIntoView({ block: "center" }); } }
 });
-["#team","#homeOnly","#dorm"].forEach(s => $(s).addEventListener("change", render));
 </script>
 </body>
 </html>
