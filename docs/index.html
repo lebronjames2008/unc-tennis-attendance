@@ -32,16 +32,15 @@
   .nav .cta { background: var(--ball); color: var(--navy); font-weight: 700; padding: 9px 14px; border-radius: 10px; text-decoration: none; font-size: 14px; }
 
   /* hero */
-  .hero { background: var(--court); color: var(--white); position: relative; overflow: hidden; }
-  .hero svg { position: absolute; right: -60px; top: 0; height: 100%; opacity: .9; }
-  .hero .wrap { position: relative; padding-top: 56px; padding-bottom: 56px; }
+  .hero { color: var(--white); position: relative; overflow: hidden; background: linear-gradient(90deg, var(--court) 0%, var(--court) 36%, rgba(44,95,138,.82) 56%, rgba(44,95,138,.25) 100%), url("https://images.unsplash.com/photo-1545151414-8a948e1ea54f?auto=format&fit=crop&w=1800&q=70") right 30% / cover no-repeat, var(--court); }
+  .hero .wrap { position: relative; padding-top: 72px; padding-bottom: 60px; }
   .hero h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(46px, 8vw, 92px); line-height: .95; margin: 0 0 18px; max-width: 760px; letter-spacing: .5px; }
   .hero .lede { font-size: 19px; color: #DCE8F3; max-width: 560px; }
   .sync { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; color: #CFE1F0; }
   .sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--ball); box-shadow: 0 0 0 4px rgba(223,242,107,.25); }
 
   .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
-  .team { background: var(--white); color: var(--navy); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+  .team { background: var(--white); color: var(--navy); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px; border-top: 6px solid var(--ball); box-shadow: 0 10px 30px rgba(19,41,75,.18); }
   .team h3 { margin: 0 0 6px; font-size: 14px; color: var(--muted); font-weight: 600; }
   .team-next { font-weight: 700; font-size: 22px; line-height: 1.2; }
   .team-next span { display: block; font-size: 13px; font-weight: 600; color: var(--court); margin-bottom: 4px; }
@@ -87,7 +86,7 @@
   .results .season + .result, .results .result:first-child { border-top: 0; }
   .score { font-family: var(--display); font-size: 26px; line-height: 1; display: flex; flex-direction: column; gap: 3px; }
   .score b { font-family: var(--body); font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px; align-self: flex-start; }
-  .score.w b { background: #DCEBF7; color: var(--navy); }
+  .score.w b { background: var(--ball); color: var(--navy); }
   .score.l b { background: #EEE; color: #555; }
   .side { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
   .link { font-size: 13.5px; font-weight: 600; color: var(--court); }
@@ -119,7 +118,7 @@
     .result { grid-template-columns: 78px 1fr; }
     .result .side { grid-column: 2; justify-content: flex-start; }
     .why .wrap { grid-template-columns: 1fr; gap: 6px; }
-    .hero svg { opacity: .45; }
+    .hero { background: linear-gradient(180deg, rgba(19,41,75,.35) 0%, rgba(44,95,138,.85) 38%, var(--court) 62%), url("https://images.unsplash.com/photo-1545151414-8a948e1ea54f?auto=format&fit=crop&w=1800&q=70") center 20% / 100% auto no-repeat, var(--court); }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
@@ -139,13 +138,6 @@
 </nav>
 
 <header class="hero" id="top">
-  <svg viewBox="0 0 420 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-    <g fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="4">
-      <rect x="40" y="-10" width="360" height="540"/><line x1="85" y1="-10" x2="85" y2="530"/><line x1="355" y1="-10" x2="355" y2="530"/>
-      <line x1="85" y1="140" x2="355" y2="140"/><line x1="85" y1="380" x2="355" y2="380"/><line x1="220" y1="140" x2="220" y2="380"/>
-    </g>
-    <line x1="0" y1="260" x2="420" y2="260" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-dasharray="3 8"/>
-  </svg>
   <div class="wrap">
     <h1>Every UNC tennis match in one place</h1>
     <p class="lede">See when the Tar Heels play, add a match to your calendar in one tap, and bring your friends.</p>
@@ -197,7 +189,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Courtside is a student project by Sibi Santharaam. It is not affiliated with UNC Athletics. Schedules and results come from <a href="https://goheels.com">GoHeels.com</a>.</div>
+  <div class="wrap">Courtside is a student project by Sibi Santharaam. It is not affiliated with UNC Athletics. Schedules and results come from <a href="https://goheels.com">GoHeels.com</a>. Photo by <a href="https://unsplash.com/photos/woman-playing-tennis-on-court-from-above-A9VpotrPr1k">Renith R</a> on Unsplash.</div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
