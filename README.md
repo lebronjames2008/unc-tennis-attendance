@@ -71,14 +71,14 @@ Themes were coded by me from the interview transcripts. One interview can mentio
 
 A mobile-friendly page that makes UNC tennis easy to find, plan and bring friends to.
 
-- **Live schedule.** A daily automatic job reads the official GoHeels schedule, so new matches and time changes show up on their own.
+- **Live schedule and results.** An automatic job reads the official GoHeels schedule every hour, so new matches, time changes and scores show up on their own.
 - **Add to calendar** with a reminder 2 hours before.
 - **"I'm going" and Invite friends** to send a match straight to a group chat.
-- **Giveaway badges** on matches with free stuff.
+- **Live stats and box scores** linked for every match.
 - **Walking directions** from your dorm to the Chewning Tennis Center, UNC's home courts.
 - **Other sports coming soon.**
 
-The 2027 spring schedule isn't posted on GoHeels yet, so the prototype shows clearly labeled example matches until it is.
+The 2027 spring schedule isn't posted on GoHeels yet. Until it is, Courtside shows every real result from last season, including both teams' records, and it will list the spring matches as soon as they appear.
 
 ### The plan around it
 
@@ -108,7 +108,7 @@ The 2027 spring schedule isn't posted on GoHeels yet, so the prototype shows cle
 |---|---|
 | `charts/` | Survey charts |
 | `docs/` | The Courtside prototype (hosted with GitHub Pages) |
-| `scripts/update_schedule.py` | Reads the official GoHeels schedule every day |
-| `.github/workflows/` | The daily schedule update |
+| `scripts/update_schedule.py` | Reads the official GoHeels schedule and results every hour |
+| `.github/workflows/` | The hourly schedule update |
 
 Built with help from Claude Code.
