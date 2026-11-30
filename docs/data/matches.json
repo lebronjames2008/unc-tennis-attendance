@@ -1,1 +1,164 @@
-{"updated": null, "matches": [], "errors": ["first check has not run yet"]}
+{
+  "updated": "2026-11-30T05:39:23+00:00",
+  "source": {
+    "mens": "https://goheels.com/sports/mens-tennis/schedule",
+    "womens": "https://goheels.com/sports/womens-tennis/schedule"
+  },
+  "matches": [
+    {
+      "team": "mens",
+      "name": "vs ITA All-American Championships Tusla, Okla.",
+      "opponent": "vs ITA All-American Championships Tusla, Okla.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.itatennis.com"
+    },
+    {
+      "team": "mens",
+      "name": "vs ITA Carolina Regional Columbia, S.C.",
+      "opponent": "vs ITA Carolina Regional Columbia, S.C.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.itatennis.com"
+    },
+    {
+      "team": "mens",
+      "name": "vs Wake Forest Invite Winston-Salem, N.C.",
+      "opponent": "vs Wake Forest Invite Winston-Salem, N.C.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.godeacs.com"
+    },
+    {
+      "team": "mens",
+      "name": "vs ITA East Sectionals Charlottesville, Va.",
+      "opponent": "vs ITA East Sectionals Charlottesville, Va.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.itatennis.com"
+    },
+    {
+      "team": "mens",
+      "name": "vs NCAA Singles & Doubles Championships Athens, Ga. TV: ESPN+",
+      "opponent": "vs NCAA Singles & Doubles Championships Athens, Ga. TV: ESPN+",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.ncaa.com/"
+    },
+    {
+      "team": "womens",
+      "name": "vs Kitty Harrison Invitational Chewning Tennis Center Chapel Hill, N.C.",
+      "opponent": "vs Kitty Harrison Invitational Chewning Tennis Center Chapel Hill, N.C.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://goheels.com/"
+    },
+    {
+      "team": "womens",
+      "name": "at Milwaukee Tennis Classic Milwaukee, Wisc.",
+      "opponent": "at Milwaukee Tennis Classic Milwaukee, Wisc.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "https://www.themilwaukeetennisclassic.org"
+    },
+    {
+      "team": "womens",
+      "name": "at ITA All-American Championships Cary Tennis Park Cary, N.C.",
+      "opponent": "at ITA All-American Championships Cary Tennis Park Cary, N.C.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.itatennis.com"
+    },
+    {
+      "team": "womens",
+      "name": "at ITA Hall of Fame Classic Williamsburg, Va.",
+      "opponent": "at ITA Hall of Fame Classic Williamsburg, Va.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.itatennis.com"
+    },
+    {
+      "team": "womens",
+      "name": "at ITA Regionals Columbia, S.C.",
+      "opponent": "at ITA Regionals Columbia, S.C.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.itatennis.com"
+    },
+    {
+      "team": "womens",
+      "name": "at Rome Tennis Center Collegiate Invite Rome, Ga.",
+      "opponent": "at Rome Tennis Center Collegiate Invite Rome, Ga.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "https://rometenniscenter.com/rtc-collegiate-invite/"
+    },
+    {
+      "team": "womens",
+      "name": "at ITA Conference Masters Championships Rome, Ga.",
+      "opponent": "at ITA Conference Masters Championships Rome, Ga.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.itatennis.com"
+    },
+    {
+      "team": "womens",
+      "name": "at ITA Sectionals Philadelphia, Pa.",
+      "opponent": "at ITA Sectionals Philadelphia, Pa.",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.itatennis.com"
+    },
+    {
+      "team": "womens",
+      "name": "at NCAA Singles & Doubles Championships Athens, Ga. TV: ESPN+",
+      "opponent": "at NCAA Singles & Doubles Championships Athens, Ga. TV: ESPN+",
+      "dateText": "",
+      "start": null,
+      "end": null,
+      "location": "",
+      "home": false,
+      "url": "http://www.ncaa.com/"
+    }
+  ],
+  "errors": []
+}
