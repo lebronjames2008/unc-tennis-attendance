@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T04:41:51+00:00",
+  "updated": "2026-12-29T13:40:50+00:00",
   "source": {
     "mens 2026-27": "https://goheels.com/sports/mens-tennis/schedule/2026-27",
     "mens 2025-26": "https://goheels.com/sports/mens-tennis/schedule/2025-26",
@@ -104,6 +104,26 @@
       "result": null,
       "stats": "https://ita.matchtennisapp.com/baseapp/ls/?v=tournament&id=5168941",
       "recap": "https://goheels.com/news/2026/11/19/mens-tennis-mten-recap-ncaa-doubles-day-2",
+      "event": true,
+      "url": "https://goheels.com/sports/mens-tennis/schedule/2026-27"
+    },
+    {
+      "id": "mens-27756",
+      "team": "mens",
+      "season": "2026-27",
+      "opponent": "Michigan/Florida Individuals",
+      "start": "2027-01-09T00:00:00-05:00",
+      "end": "2027-01-10T00:00:00-05:00",
+      "timeText": "",
+      "home": false,
+      "neutral": true,
+      "facility": "",
+      "location": "Boca Raton, Fla.",
+      "conference": false,
+      "note": null,
+      "result": null,
+      "stats": null,
+      "recap": null,
       "event": true,
       "url": "https://goheels.com/sports/mens-tennis/schedule/2026-27"
     },
